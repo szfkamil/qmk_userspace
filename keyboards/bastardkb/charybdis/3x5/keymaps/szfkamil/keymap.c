@@ -123,10 +123,10 @@ static uint16_t auto_pointer_layer_timer = 0;
  * from the base layer to enable auto-repeat.
  */
 #define LAYOUT_LAYER_FUNCTION                                                                 \
-     KC_MAIL, XXXXXXX, KC_PSCR, A(KC_PSCR), S(KC_PSCR), XXXXXXX, KC_F7, KC_F8, KC_F9, KC_F12, \
+     KC_MAIL, XXXXXXX, KC_PSCR, A(KC_PSCR), S(KC_PSCR), KC_F15, KC_F7, KC_F8, KC_F9, KC_F12, \
     ______________HOME_ROW_GASC_L______________, KC_SCRL,   KC_F4,   KC_F5,   KC_F6,  KC_F11, \
     _______________DEAD_HALF_ROW_______________, KC_PAUS,   KC_F1,   KC_F2,   KC_F3,  KC_F10, \
-                     _______ , XXXXXXX, XXXXXXX, XXXXXXX, XXXXXXX
+                     _______ , XXXXXXX, XXXXXXX, KC_F13, KC_F14
 
 /**
  * \brief Media layer.
@@ -158,7 +158,7 @@ static uint16_t auto_pointer_layer_timer = 0;
 #define LAYOUT_LAYER_NAVIGATION \
     _______, _______, _______, _______, _______, KC_DEL, S(KC_INS), KC_CAPS, _______, _______, \
     ______________HOME_ROW_GASC_L______________, KC_TAB, KC_LEFT, KC_DOWN,   KC_UP, KC_RGHT, \
-    _______, KC_F14, _______, _______, _______, KC_INS,  KC_HOME, KC_PGDN, KC_PGUP, KC_END,  \
+    _______, KC_NO, _______, _______, _______, KC_INS,  KC_HOME, KC_PGDN, KC_PGUP, KC_END,  \
                       XXXXXXX, _______, XXXXXXX,  KC_ENT,  KC_TRNS
 /**
  * \brief Numeral layout.
@@ -171,7 +171,7 @@ static uint16_t auto_pointer_layer_timer = 0;
     KC_LBRC,    KC_7,    KC_8,    KC_9, KC_RBRC, _______________DEAD_HALF_ROW_______________, \
     KC_QUOTE,    KC_4,    KC_5,    KC_6,  KC_EQL, ______________HOME_ROW_GASC_R______________, \
      KC_GRV,    KC_1,    KC_2,    KC_3, KC_BSLS, _______________DEAD_HALF_ROW_______________, \
-                       KC_DOT,    KC_0, KC_MINS, XXXXXXX, _______
+                       KC_APP,    KC_0, KC_MINS, XXXXXXX, _______
 
 /**
  * \brief Symbols layer.
