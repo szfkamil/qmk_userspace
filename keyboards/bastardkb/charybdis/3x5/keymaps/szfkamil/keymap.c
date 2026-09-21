@@ -156,7 +156,7 @@ static uint16_t auto_pointer_layer_timer = 0;
  * base layer to avoid having to layer change mid edit and to enable auto-repeat.
  */
 #define LAYOUT_LAYER_NAVIGATION \
-    _______, _______, _______, _______, _______, KC_DEL, S(KC_INS), KC_CAPS, _______, _______, \
+    _______, _______, _______, _______, _______, KC_DEL, S(KC_DEL), KC_CAPS, _______, _______, \
     ______________HOME_ROW_GASC_L______________, KC_TAB, KC_LEFT, KC_DOWN,   KC_UP, KC_RGHT, \
     _______, KC_NO, _______, _______, _______, KC_INS,  KC_HOME, KC_PGDN, KC_PGUP, KC_END,  \
                       XXXXXXX, _______, XXXXXXX,  KC_ENT,  KC_TRNS
