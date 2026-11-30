@@ -187,6 +187,17 @@ static uint16_t auto_pointer_layer_timer = 0;
              MS_BTN2, _______, MS_BTN1,    _______, MS_BTN3
 
 /**
+ * \brief Empty placeholder layer.
+ *
+ * All keys are `KC_NO`; fill them in when a new layer is needed.
+ */
+#define LAYOUT_LAYER_EXTRA \
+    _______________DEAD_HALF_ROW_______________, _______________DEAD_HALF_ROW_______________, \
+    _______________DEAD_HALF_ROW_______________, _______________DEAD_HALF_ROW_______________, \
+    _______________DEAD_HALF_ROW_______________, _______________DEAD_HALF_ROW_______________, \
+                     XXXXXXX, XXXXXXX, XXXXXXX, XXXXXXX, XXXXXXX
+
+/**
  * \brief Add Home Row mod to a layout.
  *
  * Expects a 10-key per row layout.  Adds support for GASC (Gui, Alt, Ctl, Shift)
@@ -244,11 +255,20 @@ const uint16_t PROGMEM keymaps[][MATRIX_ROWS][MATRIX_COLS] = {
   [LAYER_POINTER] = LAYOUT_wrapper(LAYOUT_LAYER_POINTER),
   [LAYER_SYMBOLS] = LAYOUT_wrapper(LAYOUT_LAYER_SYMBOLS),
   [LAYER_BUTTON]  = LAYOUT_wrapper(LAYOUT_LAYER_BUTTON),
+  [LAYER_EXTRA]   = LAYOUT_wrapper(LAYOUT_LAYER_EXTRA),
   
 };
 // clang-format on
 
-
+#ifdef CHORDAL_HOLD
+// Handedness of every matrix position for the "opposite hands rule".
+// Left half is rows 0-3, right half rows 4-7 (`quantum/matrix.c:295`).
+// Rows 3 and 7 are the thumb clusters, marked '*' (exempt): layer-taps on
+// thumbs must not be deferred as taps. See blog.zsa.io/chordal-hold.
+const char chordal_hold_layout[MATRIX_ROWS][MATRIX_COLS] PROGMEM = {
+    {'L', 'L', 'L', 'L', 'L'}, {'L', 'L', 'L', 'L', 'L'}, {'L', 'L', 'L', 'L', 'L'}, {'*', '*', '*', '*', '*'}, {'R', 'R', 'R', 'R', 'R'}, {'R', 'R', 'R', 'R', 'R'}, {'R', 'R', 'R', 'R', 'R'}, {'*', '*', '*', '*', '*'},
+};
+#endif // CHORDAL_HOLD
 
 #ifdef POINTING_DEVICE_ENABLE
 #    ifdef CHARYBDIS_AUTO_POINTER_LAYER_TRIGGER_ENABLE
