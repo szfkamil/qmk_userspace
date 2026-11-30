@@ -37,7 +37,7 @@ enum pointing_device_type {
 
 #ifdef VIA_ENABLE
 /* VIA configuration. */
-#    define DYNAMIC_KEYMAP_LAYER_COUNT 7
+#    define DYNAMIC_KEYMAP_LAYER_COUNT 9
 #endif // VIA_ENABLE
 
 #ifndef __arm__
@@ -59,6 +59,7 @@ enum pointing_device_type {
 #define TAPPING_TERM_PER_KEY
 #define DYNAMIC_TAPPING_TERM_INCREMENT 10
 #define PERMISSIVE_HOLD
+#define CHORDAL_HOLD
 #define COMBO_TERM 40
 /*RGB*/
 #define LED_DPI_INDICATOR_INDEX 0
