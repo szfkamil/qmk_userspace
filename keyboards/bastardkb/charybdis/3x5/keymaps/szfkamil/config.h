@@ -16,6 +16,19 @@
  */
 #pragma once
 
+/* Workaround: `bk_pointing_device.c` builds `bkpd_build_pointing_device_info_command_data()`
+ * unconditionally, but its body references Argos' `pointing_device_type` enum, which is only
+ * defined via `argos.h` under `COMMUNITY_MODULE_ARGOS_ENABLE`. Without Argos the module no longer
+ * compiles. Mirror the enum so the module builds; it is dead code without Argos. */
+#if !defined(COMMUNITY_MODULE_ARGOS_ENABLE) && !defined(__ASSEMBLER__)
+enum pointing_device_type {
+    pointing_device_type_unknown          = 0,
+    pointing_device_type_trackpad_procyon = 1,
+    pointing_device_type_trackball        = 2,
+    pointing_device_type_trackpad_cirque  = 3,
+};
+#endif // !COMMUNITY_MODULE_ARGOS_ENABLE && !__ASSEMBLER__
+
 /* Trackball angle adjustment. */
 // Undefine the default sensor rotation angle from the core keyboard config
 //#undef ROTATIONAL_TRANSFORM_ANGLE
@@ -59,5 +72,10 @@
 #define BK_POINTING_DEVICE_DRAGSCROLL_REVERSE_Y // inverts vertical scrolling
 // Optimized for ThinkPad T14 Ryzen 7 cold boot
 #define SPLIT_USB_TIMEOUT 5000
+
+/* Keep the slave half's layer and host-LED state in sync with the master.
+ * These used to be provided by the Argos module's config.h. */
+#define SPLIT_LAYER_STATE_ENABLE
+#define SPLIT_LED_STATE_ENABLE
 
 #define COMBO_ALLOW_ACTION_KEYS
