@@ -23,7 +23,7 @@
 // ==========================================
 // TAP DANCE
 // ==========================================
-enum { 
+enum {
     TD_Q_QUIT,
 };
 
@@ -33,15 +33,12 @@ tap_dance_action_t tap_dance_actions[] = {
 
 // ==========================================
 
-
 // ==========================================
 // PLACE YOUR COMBOS HERE
 // Reference: https://docs.qmk.fm/features/combo#combos
 // ==========================================
 
-enum combos {
-    CMB_TAB
-};
+enum combos { CMB_TAB };
 /*
 const uint16_t PROGMEM tab_combo[] = {TD(TD_Q_QUIT), KC_W, COMBO_END};
 
@@ -49,19 +46,10 @@ combo_t key_combos[] = {
     [CMB_TAB] = COMBO(tab_combo, KC_TAB)
 };
 */
+combo_t key_combos[] = {};
 // Your layer definitions
 
-enum charybdis_keymap_layers {
-    LAYER_BASE = 0,
-    LAYER_FUNCTION,
-    LAYER_NAVIGATION,
-    LAYER_MEDIA,
-    LAYER_POINTER,
-    LAYER_NUMERAL,
-    LAYER_SYMBOLS,
-    LAYER_BUTTON
-};
-
+enum charybdis_keymap_layers { LAYER_BASE = 0, LAYER_FUNCTION, LAYER_NAVIGATION, LAYER_MEDIA, LAYER_POINTER, LAYER_NUMERAL, LAYER_SYMBOLS, LAYER_BUTTON, LAYER_EXTRA };
 
 // Automatically enable sniping-mode on the pointer layer.
 #define CHARYBDIS_AUTO_SNIPING_ON_LAYER LAYER_POINTER
@@ -95,7 +83,7 @@ static uint16_t auto_pointer_layer_timer = 0;
 // clang-format off
 /** \brief Colemak-DH layout (3 rows, 10 columns). */
 #define LAYOUT_LAYER_BASE                                                                     \
-       KC_Q,    KC_W,    KC_F,    KC_P,    KC_B,    KC_J,    KC_L,    KC_U,    KC_Y,    KC_SCLN, \
+       TD(TD_Q_QUIT),    KC_W,    KC_F,    KC_P,    KC_B,    KC_J,    KC_L,    KC_U,    KC_Y,    KC_SCLN, \
        KC_A,    KC_R,    KC_S,    KC_T,    KC_G,    KC_M,    KC_N,    KC_E,    KC_I, KC_O, \
        KC_Z,    KC_X,    KC_C,    KC_D,    KC_V,    KC_K,    KC_H, KC_COMM,  KC_DOT, KC_SLSH, \
                       ESC_FUN, SPC_NAV, ALT_GR_MED, ENT_SYM, BSP_NUM
@@ -304,7 +292,6 @@ layer_state_t layer_state_set_user(layer_state_t state) {
 void rgb_matrix_update_pwm_buffers(void);
 #endif
 
-
 // Tapping term per-key configuration (turned off because I am trying out PERMISSIVE_HOLD first
 /*uint16_t get_tapping_term(uint16_t keycode, keyrecord_t *record) {
     switch (keycode) {
@@ -316,7 +303,6 @@ void rgb_matrix_update_pwm_buffers(void);
     }
 */
 void keyboard_post_init_user(void) {
-
     // combining both options lead to sniping mode being enabled all the time
 
     // Turns on the mouse layer automatically when moving the trackball
@@ -356,4 +342,3 @@ bool process_record_user(uint16_t keycode, keyrecord_t *record) {
     }
     return true; // Let QMK handle all other keycodes normally
 }
-
